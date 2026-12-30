@@ -155,12 +155,12 @@ master_triggers:
       - name: "prefill_question_answers"
         action: "prefill_from_context"
         source: "{{context_analysis}}"
-        questions_reference: "kcom/01_kcom_initiating.mdc => program_definition_questions"
+        questions_reference: "basic/01_pmbok_initiating.mdc => program_definition_questions"
         store_as: "prefilled_answers"
       
       - name: "start_info_collection"
         action: "call_with_suggestions"
-        target: "kcom/01_kcom_initiating.mdc => program_definition_questions"
+        target: "basic/01_pmbok_initiating.mdc => program_definition_questions"
         suggestions: "{{prefilled_answers}}"
         message: "【プロダクト（プログラム）定義】の作成に必要な情報を収集します。会話からの推測に基づく提案も含めています。\n提案内容が適切であれば確定し、修正が必要であれば編集してください。"
       
@@ -175,7 +175,7 @@ master_triggers:
       - name: "create_draft"
         action: "edit_file"
         path: "{{patterns.flow_date}}/draft_program_definition.md"
-        template_reference: "kcom/01_kcom_initiating.mdc => program_definition_template"
+        template_reference: "basic/01_pmbok_initiating.mdc => program_definition_template"
         message: "プロダクト（プログラム）定義のドラフトのファイルを作成しました: {{patterns.flow_date}}/draft_program_definition.md\n必要に応じて修正・追記した後、Stockディレクトリへ確定反映できます。"
       
       - name: "notify_storage_location"
